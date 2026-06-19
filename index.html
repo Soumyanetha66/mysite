@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sriramula Soumya | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Modern CSS Reset & Variable Definitions */
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --light-text: #64748b;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-top: 4rem;
+        }
+
+        /* Navigation Bar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 2rem 4rem;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: #0f172a;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h2 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--light-text);
+            margin-bottom: 2rem;
+        }
+
+        .profile-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--white);
+            box-shadow: var(--shadow);
+            margin: 0 auto 1.5rem;
+            display: block;
+        }
+
+        /* Contact & Social Links */
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            text-decoration: none;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            background: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, color 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-3px);
+            color: var(--primary-color);
+        }
+
+        /* Section Global Layout */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+            color: #0f172a;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Skills Layout */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skills-category {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .skills-category h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+
+        .skills-list {
+            list-style: none;
+        }
+
+        .skills-list li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skills-list li::before {
+            content: '✓';
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .traits-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .trait-tag {
+            background: #f1f5f9;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--light-text);
+        }
+
+        /* Projects Section Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-top: 4px solid var(--primary-color);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-card h3 {
+            font-size: 1.4rem;
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+
+        .project-card p {
+            color: var(--light-text);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-badge {
+            background-color: #eff6ff;
+            color: var(--primary-color);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+        }
+
+        .project-link {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .project-link:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Timeline Layout (Education & Experience) */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .timeline-item {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary-color);
+            position: relative;
+        }
+
+        .timeline-date {
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .timeline-subtitle {
+            font-size: 1rem;
+            color: var(--light-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #dcfce7;
+            color: #15803d;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">SS</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#education">Education</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="about">
+        <div class="hero-content">
+            <img src="images/profile.jpg" alt="Sriramula Soumya" class="profile-photo">
+            <h1>SRIRAMULA SOUMYA</h1>
+            <h2>Software Engineer</h2>
+            
+            <div class="contact-links">
+                <a href="mailto:soumyasriramula05@gmail.com" class="contact-item"><i class="fas fa-envelope"></i> soumyasriramula05@gmail.com</a>
+                <span class="contact-item"><i class="fas fa-phone"></i> +91 8919171235</span>
+                <span class="contact-item"><i class="fas fa-map-marker-alt"></i> Hyderabad, India</span>
+                <a href="https://www.linkedin.com/in/sriramula-soumya-917b193ab" target="_blank" class="contact-item"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="https://github.com" target="_blank" class="contact-item"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://codechef.com" target="_blank" class="contact-item"><i class="fas fa-code"></i> CodeChef</a>
+            </div>
+
+            <p>Motivated and detail-oriented final-year B.Tech Computer Science student with strong foundations in programming, data structures, algorithms, and software development. Experienced in building academic and personal projects, with proficiency in problem-solving and modern programming technologies. Passionate about research, innovation, and developing scalable solutions to real-world challenges. Seeking opportunities to contribute technical expertise and collaborate on impactful research initiatives.</p>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">Technical Expertise</h2>
+        <div class="skills-container">
+            <div class="skills-category">
+                <h3>Languages & Databases</h3>
+                <ul class="skills-list">
+                    <li>Python</li>
+                    <li>Java</li>
+                    <li>C++</li>
+                    <li>SQL</li>
+                </ul>
+            </div>
+            <div class="skills-category">
+                <h3>Core CS Fundamentals</h3>
+                <ul class="skills-list">
+                    <li>Data Structures & Algorithms</li>
+                    <li>Object-Oriented Programming (OOP)</li>
+                    <li>Database Management Systems (DBMS)</li>
+                    <li>Operating Systems & Computer Networks</li>
+                </ul>
+            </div>
+            <div class="skills-category">
+                <h3>Research, AI & Tools</h3>
+                <ul class="skills-list">
+                    <li>Machine Learning & Data Analysis</li>
+                    <li>Git, GitHub & VS Code</li>
+                    <li>Jupyter Notebook & Google Colab</li>
+                    <li>Statistical Analysis</li>
+                </ul>
+            </div>
+            <div class="skills-category">
+                <h3>Professional Traits</h3>
+                <div class="traits-tags">
+                    <span class="trait-tag">Problem Solving</span>
+                    <span class="trait-tag">Analytical Thinking</span>
+                    <span class="trait-tag">Team Collaboration</span>
+                    <span class="trait-tag">Adaptability</span>
+                    <span class="trait-tag">Time Management</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <div>
+                    <h3>Student Attendance System using Face Recognition</h3>
+                    <p>An automated attendance tracking platform powered by Computer Vision. The system identifies students using facial biometric algorithms through real-time camera feeds, logging presence instantly into an optimized database. Greatly reduces human error and manual processing times.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">OpenCV</span>
+                        <span class="tech-badge">Machine Learning</span>
+                        <span class="tech-badge">SQL</span>
+                    </div>
+                </div>
+                <a href="https://github.com" target="_blank" class="project-link"><i class="fab fa-github"></i> View Project Code</a>
+            </div>
+
+            <div class="project-card">
+                <div>
+                    <h3>Changing Traffic Signals Recognition of Emergency Vehicles</h3>
+                    <p>An intelligent AI-based traffic optimization network. Implements deep learning and computer vision to identify approaching emergency response vehicles (like ambulances and fire trucks) in real time. Automatically adjust signal cycles to offer dynamic priority clearing, enhancing urban safety infrastructure.</p>
+                    <div class="project-tech">
+                        <span class="tech-badge">Python</span>
+                        <span class="tech-badge">Deep Learning</span>
+                        <span class="tech-badge">Computer Vision</span>
+                        <span class="tech-badge">Image Processing</span>
+                    </div>
+                </div>
+                <a href="https://github.com" target="_blank" class="project-link"><i class="fab fa-github"></i> View Project Code</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="experience">
+        <h2 class="section-title">Internship Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">01/04/2026 – 01/06/2026</div>
+                <h3 class="timeline-title">Artificial Intelligence Intern</h3>
+                <p class="timeline-subtitle">InternSpark | Hyderabad, India</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">01/02/2026 – 01/03/2026</div>
+                <h3 class="timeline-title">IoT Cloud Engineer Virtual Internship</h3>
+                <p class="timeline-subtitle">EduSkills | Hyderabad, India</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">01/07/2025 – 01/09/2025</div>
+                <h3 class="timeline-title">Python Full Stack Developer Virtual Internship</h3>
+                <p class="timeline-subtitle">EduSkills Academy | Hyderabad, India</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">01/06/2025 – 30/06/2025</div>
+                <h3 class="timeline-title">Java Full Stack Appreciate Intern</h3>
+                <p class="timeline-subtitle">EduSkills Academy | Hyderabad, India</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-date">2023 – Present</div>
+                <h3 class="timeline-title">B.Tech (Computer Science Engineering)</h3>
+                <p class="timeline-subtitle">Narsimha Reddy Engineering College, Hyderabad</p>
+                <span class="badge">CGPA: 8.1</span>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">2021 – 2023</div>
+                <h3 class="timeline-title">Intermediate (12th)</h3>
+                <p class="timeline-subtitle">TSMS Junior College, Kallur (Korutla)</p>
+                <span class="badge">CGPA: 8.3</span>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-date">06/2019 – 03/2020</div>
+                <h3 class="timeline-title">SSC (10th)</h3>
+                <p class="timeline-subtitle">Telangana State Model School, Medipally</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Sriramula Soumya. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
